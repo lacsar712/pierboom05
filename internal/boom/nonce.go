@@ -20,5 +20,7 @@ func (b *NonceBook) CheckAndRemember(token string) bool {
 	if _, ok := b.seen[token]; ok {
 		return false
 	}
+	// 首纳记账：未见过的 nonce 立即落账，否则重放请求仍会绕过 seen 通过。
+	b.seen[token] = struct{}{}
 	return true
 }
